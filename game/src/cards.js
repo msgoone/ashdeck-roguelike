@@ -1,0 +1,102 @@
+// ASHDECK card pool: 48 cards, 3 archetypes (Ash-burn, Block-thorns, Thin-deck combo).
+// A card is data: cost, damage, block, draw, energy, ash scaling, thorns, weak,
+// strength, restore (un-burn), and whether playing it exhausts it into the ash.
+const C = (name, cost, type, rarity, fx, text) => ({ name, cost, type, rarity, text, ...fx });
+
+export const POOL = [
+  // ---- commons (18) ----
+  C('Ember Strike', 1, 'Attack', 'common', { dmg: 6 }, 'Deal 6 damage.'),
+  C('Cinder Jab', 0, 'Attack', 'common', { dmg: 3 }, 'Deal 3 damage. Free.'),
+  C('Ash Guard', 1, 'Skill', 'common', { block: 7 }, 'Gain 7 block.'),
+  C('Soot Shield', 1, 'Skill', 'common', { block: 5, thorns: 2 }, 'Gain 5 block. Thorns 2.'),
+  C('Kindle', 1, 'Skill', 'common', { draw: 2 }, 'Draw 2 cards.'),
+  C('Spark Step', 0, 'Skill', 'common', { block: 3, draw: 1 }, 'Gain 3 block. Draw 1.'),
+  C('Char Cut', 1, 'Attack', 'common', { dmg: 5, ashScale: 1 }, 'Deal 5 +1 per 4 ash.'),
+  C('Smoke Screen', 1, 'Skill', 'common', { weak: 2 }, 'Enemy weak 2: intent -2.'),
+  C('Flint Knuckle', 2, 'Attack', 'common', { dmg: 11 }, 'Deal 11 damage.'),
+  C('Ledger Page', 1, 'Skill', 'common', { block: 4, draw: 1 }, 'Gain 4 block. Draw 1.'),
+  C('Burnt Offering', 0, 'Skill', 'common', { energy: 1, exhaust: 1 }, 'Gain 1 energy. Exhausts.'),
+  C('Grave Wax', 1, 'Skill', 'common', { restore: 1 }, 'Restore 1 burned card.'),
+  C('Thorn Coat', 1, 'Power', 'common', { thorns: 3 }, 'Thorns 3 this fight.'),
+  C('Double Wick', 1, 'Attack', 'common', { dmg: 4, hits: 2 }, 'Deal 4 damage twice.'),
+  C('Paper Cut', 0, 'Attack', 'common', { dmg: 2, draw: 1 }, 'Deal 2. Draw 1.'),
+  C('Iron Bookmark', 2, 'Skill', 'common', { block: 14 }, 'Gain 14 block.'),
+  C('Warm Ashes', 1, 'Skill', 'common', { block: 3, restore: 1 }, 'Block 3. Restore 1 ash.'),
+  C('Singe', 1, 'Attack', 'common', { dmg: 7, weak: 1 }, 'Deal 7. Enemy weak 1.'),
+  // ---- uncommons (18) ----
+  C('Pyre Lunge', 2, 'Attack', 'uncommon', { dmg: 9, ashScale: 2 }, 'Deal 9 +2 per 4 ash.'),
+  C('Cremation', 2, 'Attack', 'uncommon', { dmg: 8, burnSelf: 2 }, 'Deal 8. Burn 2 of your cards.'),
+  C('Ashen Aegis', 2, 'Skill', 'uncommon', { block: 10, thorns: 3 }, 'Block 10. Thorns 3.'),
+  C('Second Draft', 1, 'Skill', 'uncommon', { draw: 3, exhaust: 1 }, 'Draw 3. Exhausts.'),
+  C('Furnace Heart', 2, 'Power', 'uncommon', { strength: 2 }, 'Strength +2 this fight.'),
+  C('Thin the Herd', 1, 'Skill', 'uncommon', { draw: 2, energy: 1 }, 'Draw 2. Gain 1 energy.'),
+  C('Glass Dagger', 1, 'Attack', 'uncommon', { dmg: 12, burnSelf: 1 }, 'Deal 12. Burn 1 card.'),
+  C('Unburn', 2, 'Skill', 'uncommon', { restore: 3 }, 'Restore 3 burned cards.'),
+  C('Ember Wall', 2, 'Skill', 'uncommon', { block: 8, dmg: 6 }, 'Block 8. Deal 6.'),
+  C('Sootstorm', 2, 'Attack', 'uncommon', { dmg: 5, hits: 3 }, 'Deal 5 damage 3 times.'),
+  C('Candle Thief', 1, 'Attack', 'uncommon', { dmg: 6, gold: 12 }, 'Deal 6. Steal 12 gold.'),
+  C('Wax Seal', 1, 'Skill', 'uncommon', { block: 6, weak: 2 }, 'Block 6. Enemy weak 2.'),
+  C('Kindling Duo', 0, 'Skill', 'uncommon', { energy: 2, exhaust: 1 }, 'Gain 2 energy. Exhausts.'),
+  C('Ash Reader', 1, 'Skill', 'uncommon', { draw: 1, ashDraw: 1 }, 'Draw 1 +1 per 8 ash.'),
+  C('Briar Ledger', 2, 'Power', 'uncommon', { thorns: 5 }, 'Thorns 5 this fight.'),
+  C('Final Edit', 1, 'Attack', 'uncommon', { dmg: 4, thinBonus: 6 }, 'Deal 4, +6 if deck under 15.'),
+  C('Smoke Debt', 0, 'Skill', 'uncommon', { weak: 3, exhaust: 1 }, 'Enemy weak 3. Exhausts.'),
+  C('Hearth Guard', 1, 'Skill', 'uncommon', { block: 9 }, 'Gain 9 block.'),
+  // ---- rares (12) ----
+  C('Phoenix Clause', 3, 'Skill', 'rare', { restore: 6, block: 8 }, 'Restore 6 ash. Block 8.'),
+  C('Inferno Index', 3, 'Attack', 'rare', { dmg: 14, ashScale: 3 }, 'Deal 14 +3 per 4 ash.'),
+  C('The Last Page', 2, 'Attack', 'rare', { dmg: 20, exhaust: 1 }, 'Deal 20. Exhausts.'),
+  C('Eternal Flame', 2, 'Power', 'rare', { strength: 3, thorns: 3 }, 'Strength +3, thorns 3.'),
+  C('Ashen Crown', 2, 'Power', 'rare', { ashPower: 1 }, 'Ash cards +2 per 4 ash.'),
+  C('Zero Draft', 1, 'Skill', 'rare', { draw: 4, energy: 1, exhaust: 1 }, 'Draw 4, +1 energy. Exhausts.'),
+  C('Cathedral Bell', 3, 'Attack', 'rare', { dmg: 10, hits: 2, weak: 2 }, 'Deal 10 twice. Weak 2.'),
+  C('Mirror of Soot', 2, 'Skill', 'rare', { block: 12, thorns: 6 }, 'Block 12. Thorns 6.'),
+  C('Rewrite Fate', 2, 'Skill', 'rare', { restore: 4, draw: 2 }, 'Restore 4 ash. Draw 2.'),
+  C('Thin Air', 0, 'Attack', 'rare', { dmg: 3, thinBonus: 10 }, 'Deal 3, +10 if deck under 15.'),
+  C('Dragon Ledger', 3, 'Attack', 'rare', { dmg: 24, burnSelf: 3 }, 'Deal 24. Burn 3 cards.'),
+  C('Undying Wick', 1, 'Power', 'rare', { restoreTurn: 1 }, 'Restore 1 ash each turn.'),
+];
+POOL.forEach((c, i) => { c.id = i; });
+
+export const STARTER = [
+  'Ember Strike', 'Ember Strike', 'Ember Strike', 'Ember Strike', 'Ember Strike',
+  'Cinder Jab', 'Cinder Jab', 'Cinder Jab',
+  'Ash Guard', 'Ash Guard', 'Ash Guard', 'Ash Guard', 'Ash Guard',
+  'Soot Shield', 'Soot Shield', 'Soot Shield',
+  'Kindle', 'Kindle', 'Kindle',
+  'Spark Step', 'Spark Step',
+  'Char Cut', 'Char Cut', 'Char Cut',
+  'Smoke Screen', 'Smoke Screen',
+  'Flint Knuckle', 'Flint Knuckle',
+  'Ledger Page', 'Grave Wax',
+]; // 30 cards = 30 HP
+
+export const RELICS = [
+  { name: 'Ember Counter', text: 'Every 10th card: +1 energy', icon: 'EC' },
+  { name: 'Ash Magnet', text: 'Start fights with 3 ash power', icon: 'AM' },
+  { name: 'Gilded Wick', text: '+25% gold from fights', icon: 'GW' },
+  { name: 'Thorn Bookmark', text: 'Start each fight: thorns 2', icon: 'TB' },
+  { name: 'Paper Heart', text: 'Restore 2 ash after each fight', icon: 'PH' },
+  { name: 'Iron Quill', text: 'First attack each turn +4', icon: 'IQ' },
+  { name: 'Soot Lantern', text: 'Draw +1 on turn 1', icon: 'SL' },
+  { name: 'Cinder Purse', text: 'Shop prices -20%', icon: 'CP' },
+  { name: 'Phoenix Feather', text: 'Once: survive lethal, restore 8', icon: 'PF' },
+  { name: 'Heavy Cover', text: 'Start each fight: block 8', icon: 'HC' },
+  { name: 'Spark Coil', text: 'Every 3rd turn: +2 energy', icon: 'SC' },
+  { name: 'Ledger Seal', text: 'Draft offers 4 cards', icon: 'LS' },
+];
+
+export const ENEMIES = [
+  { name: 'Soot Imp', hp: 34, intent: 6, kind: 'imp' },
+  { name: 'Paper Golem', hp: 52, intent: 8, kind: 'golem' },
+  { name: 'Candle Wraith', hp: 44, intent: 10, kind: 'wraith' },
+  { name: 'MINI-BOSS: The Binder', hp: 95, intent: 12, kind: 'boss', boss: 1 },
+  { name: 'Ash Hound', hp: 62, intent: 11, kind: 'hound' },
+  { name: 'Ink Revenant', hp: 70, intent: 13, kind: 'wraith' },
+  { name: 'Furnace Knight', hp: 88, intent: 14, kind: 'knight' },
+  { name: 'BOSS: Madame Pyre', hp: 140, intent: 16, kind: 'boss', boss: 2 },
+  { name: 'Cinder Serpent', hp: 96, intent: 15, kind: 'serpent' },
+  { name: 'The Archivist', hp: 110, intent: 17, kind: 'golem' },
+  { name: 'Ember Revenant', hp: 124, intent: 18, kind: 'knight' },
+  { name: 'FINAL BOSS: The Burned King', hp: 190, intent: 20, kind: 'boss', boss: 3 },
+];
